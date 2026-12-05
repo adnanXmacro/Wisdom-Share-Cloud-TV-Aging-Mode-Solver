@@ -1,0 +1,26 @@
+# Copy-paste list for an ADB app that opens a shell ON THE TV
+# (not "Local Terminal"). Verify first with:
+getprop ro.product.model        # should print SMART_TV or similar, NOT your phone's model
+
+# --- Step 1: leave Aging View, show the home screen ---
+am stopservice -n com.cvte.tv.api.impl/com.cvte.tv.api.cvte_at.aging.AgingService
+am force-stop com.mediatek.bootvideo
+am force-stop com.cvte.factory.at
+am start -n com.cvte.tv.launcher.space/.MainActivity
+
+# --- Step 2b: remote unresponsive / IR LED blinking constantly ---
+dumpsys activity services | grep -i aging
+am stopservice -n com.cvte.tv.api.impl/com.cvte.tv.api.cvte_at.aging.AgingService
+
+# --- Optional: clear saved data of the factory apps (observed to coincide with recovery) ---
+pm clear com.cvte.factory.service
+pm clear com.cvte.factory.at
+pm clear com.cvte.tv.api.impl
+
+# --- Undo (if you disabled anything) ---
+pm enable com.mediatek.bootvideo
+pm enable com.cvte.tv.burn
+pm enable com.cvte.ad.spider
+pm enable com.cvte.gaia.ad.service
+
+# Do NOT: force-stop or disable com.cvte.tv.api.impl, launch com.cvte.factory.at/.job.StartActivity

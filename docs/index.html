@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a Wisdom Share Cloud TV stuck in Aging View</title>
+<meta name="description" content="Step-by-step, animated guide to get a Wisdom Share Smart Cloud TV out of Aging View, with or without a power button, and fix the flipped picture after a reset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#0f1b2d;--mute:#52627a;--blue:#1d4ed8;--red:#dc2626;--green:#15803d;--line:#cdd6e3;--code:#e7edf6}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121c2f;--ink:#e6edf7;--mute:#93a4bd;--blue:#6ea0ff;--red:#ff6b6b;--green:#4ade80;--line:#24324b;--code:#0a1424}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+.w{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:800;max-width:15em}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:34em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:is(button,a):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{display:grid;gap:18px}
+@media(min-width:800px){main{grid-template-columns:1.1fr 1fr;align-items:start}.stage{position:sticky;top:16px}}
+#tvw{position:relative}
+#tv{aspect-ratio:16/9;background:#05080f;border:10px solid #151a24;border-bottom-width:16px;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(8,16,40,.35)}
+.scr{position:absolute;inset:0;overflow:hidden;font:700 11px/1 system-ui,sans-serif;color:#fff}
+#led{position:absolute;right:16px;bottom:3px;width:7px;height:7px;border-radius:50%;background:#e11;opacity:.35}
+#led.blink{animation:bl .28s steps(2) infinite}#led.on{opacity:1}
+@keyframes bl{50%{opacity:1}}
+.age{position:absolute;inset:0;animation:cyc 4s steps(1) infinite}
+@keyframes cyc{0%{background:#e5252a}25%{background:#18b04a}50%{background:#2257e7}75%{background:#f4f4f4}}
+.tag{position:absolute;left:6px;top:6px;background:#2fb344;padding:3px 6px;border-radius:3px;font-size:10px}
+.esc{position:absolute;left:6px;bottom:6px;font-size:9px;text-shadow:0 0 3px #000}
+.home{position:absolute;inset:0;background:linear-gradient(135deg,#143a8c,#0a1d4d);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;align-content:center}
+.home i{height:34px;border-radius:5px;background:#3b82f6}.home i:nth-child(2){background:#f5b83d}.home i:nth-child(3){background:#2fc58a}.home i:nth-child(4){background:#a78bfa}.home i:nth-child(5){background:#22b8e8}.home i:nth-child(6){background:#f59e4a}.home i.s{background:#48556e}
+.cur{position:absolute;width:0;height:0;border-left:9px solid #fff;border-top:3px solid transparent;border-bottom:13px solid transparent;filter:drop-shadow(0 0 2px #000);left:8%;top:78%;animation:mv 3.2s ease-in-out infinite}
+@keyframes mv{0%{left:8%;top:78%}55%,80%{left:20%;top:44%;transform:scale(1)}65%{transform:scale(.8)}100%{left:8%;top:78%}}
+.boot{position:absolute;inset:0;background:radial-gradient(circle,#f48fb1,#c2185b);display:grid;place-content:center;text-align:center;transform:rotate(180deg)}
+.boot b{font:800 20px "Bricolage Grotesque",system-ui;letter-spacing:.04em}
+.boot u{display:block;height:4px;margin:12px auto 0;width:60%;background:#fff5;border-radius:3px;text-decoration:none;overflow:hidden;position:relative}
+.boot u:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:ld 4s linear infinite}
+@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.flip{transform:rotate(180deg)}
+.inv{animation:iv 4s ease-in-out infinite alternate}
+@keyframes iv{0%,40%{filter:invert(1) hue-rotate(180deg)}100%{filter:none}}
+.fl{animation:fp 4s ease-in-out infinite alternate}
+@keyframes fp{0%,40%{transform:rotate(180deg)}100%{transform:none}}
+.menu{position:absolute;inset:0;background:#0a1a3a;padding:10px;display:grid;gap:3px;align-content:center}
+.menu span{padding:4px 7px;border-radius:3px;background:#17306a;display:block}
+.menu .bad{background:#7f1d1d}.menu .bad:after{content:"  do not open";font-weight:400;opacity:.8}
+.menu .pick{animation:pk 2.4s steps(1) infinite}
+@keyframes pk{0%{background:#17306a}50%{background:#1d9bd8}}
+.in{position:absolute;inset:0;background:#111;display:grid;place-content:center;font-size:14px;gap:6px;text-align:center}
+.pbtn{position:absolute;right:14px;bottom:0;width:30px;height:12px;border-radius:6px 6px 0 0;background:#3a4256;z-index:2}
+.ring{position:absolute;right:6px;bottom:-9px;width:46px;height:46px;border-radius:50%;z-index:1;background:conic-gradient(var(--blue) 0 var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 17px,#000 18px);mask:radial-gradient(circle,transparent 17px,#000 18px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.meta{color:var(--mute);font-size:.9rem;margin-bottom:6px}
+.card h2{font-size:1.55rem;font-weight:800;margin-bottom:8px}
+.card p{margin:0 0 12px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+.cmd code{flex:1;background:var(--code);padding:9px 10px;border-radius:8px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;border:1px solid var(--line)}
+.cmd button,.nav button,.go{font:inherit;font-weight:700;border-radius:9px;border:2px solid var(--blue);background:transparent;color:var(--blue);padding:6px 12px;cursor:pointer}
+.warn{border-left:4px solid var(--red);padding:6px 12px;margin:12px 0;background:color-mix(in srgb,var(--red) 10%,transparent);border-radius:0 8px 8px 0}
+.dots{display:flex;gap:6px;margin:16px 0 4px}.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.dots i.d{background:var(--green)}.dots i.c{background:var(--blue)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav .pri{background:var(--blue);color:#fff}.nav button:disabled{opacity:.35;cursor:default}
+.rp{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+footer{color:var(--mute);font-size:.88rem;margin-top:28px}footer a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Get your Wisdom Share TV out of Aging View</h1>
+<p class="sub">Colours cycling, or a red screen with an "Aging View" label? Pick your situation. The TV on the screen shows what yours should look like at each step.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main>
+<section class="stage" aria-label="What your TV should show"><div id="tvw"><div id="tv"><div class="scr" id="scr"></div></div><div id="led"></div></div></section>
+<section class="card" aria-live="polite"><div class="meta" id="meta"></div><h2 id="t"></h2><div id="b"></div><div class="dots" id="dots"></div>
+<div class="nav"><button id="pv">Back</button><button id="nx" class="pri">Next step</button></div></section>
+</main>
+<footer>Unofficial community guide, no warranty. A factory reset erases settings and Wi-Fi. <a href="https://github.com/adnanXmacro/Wisdom-Share-Cloud-TV-Aging-Mode-Solver">Source and full guides on GitHub</a>.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const HOME='<div class="home"><i></i><i></i><i></i><i></i><i></i><i class="s"></i></div>';
+const SC={
+aging:'<div class="age"></div><span class="tag">Aging View</span><span class="esc">Escape Time : 0 Days 00:00:35</span>',
+home:HOME,
+cursor:HOME+'<div class="cur"></div>',
+boot:'<div class="boot"><div><b>WISDOM · SHARE</b><div>Smart Cloud TV</div><u></u></div></div>',
+flip:'<div class="fl">'+HOME+'</div>',
+colors:'<div class="inv">'+HOME+'</div>',
+menu:'<div class="menu"><span>SHIPPING INIT</span><span class="bad">AGING MODE</span><span>PICTURE SETTING</span><span class="pick">PANEL SETTING</span><span>SYSTEM INFO</span></div>',
+input:'<div class="in"><div>HDMI</div><div style="font-weight:400;opacity:.7">No signal</div></div>',
+button:'<div class="age" style="animation:none;background:#2a3140"></div>',
+hold:'<div class="age" style="animation:none;background:#2a3140"></div>'
+};
+const PATHS={
+a:{n:'I have a power button',s:[
+{t:'Find the power button',s:'button',p:'Look for a small button or joystick on the bezel: under the centre of the bottom edge, behind the logo, on the side, or beside the ports.'},
+{t:'Hold it for 10 seconds',s:'hold',p:'Press and keep holding until the screen goes off and the TV restarts.'},
+{t:'Let it boot',s:'home',p:'Aging View should be gone. If it comes back, repeat once. Still there? Use the "No power button" path.'}]},
+b:{n:'No power button',s:[
+{t:'Connect over Wi-Fi',s:'aging',p:'Put your phone on the same Wi-Fi as the TV and find the TV\u2019s IP in your router. In an ADB app, connect to IP:5555 with pairing code off, then open the shell on the TV (not the phone\u2019s Local Terminal). Check it:',c:['getprop ro.product.model'],w:'It must print SMART_TV. If it shows your phone\u2019s model, you are in the wrong shell.'},
+{t:'Leave Aging View',s:'aging',n:'home',p:'Run these four lines one at a time. The colours stop and the home screen comes forward.',c:['am stopservice -n com.cvte.tv.api.impl/com.cvte.tv.api.cvte_at.aging.AgingService','am force-stop com.mediatek.bootvideo','am force-stop com.cvte.factory.at','am start -n com.cvte.tv.launcher.space/.MainActivity']},
+{t:'Remote not responding?',s:'aging',n:'home',led:1,p:'If arrows and OK do nothing and the IR light blinks nonstop, the aging service is running. Check, then stop it. When the light stops blinking, the remote works.',c:['dumpsys activity services | grep -i aging','am stopservice -n com.cvte.tv.api.impl/com.cvte.tv.api.cvte_at.aging.AgingService'],w:'Never force-stop com.cvte.tv.api.impl. That restarts the aging service.'},
+{t:'Factory reset with the mouse',s:'cursor',p:'Press the remote\u2019s mouse button to show the pointer. Open Settings, choose Reset or Factory reset, and confirm. Test on the home screen, not on a "no signal" input.'},
+{t:'Wait for the first boot',s:'boot',p:'Do not unplug. It can take 5 to 10 minutes, and the logo may be upside down. That is normal after a reset.'},
+{t:'Picture upside down or colours odd?',s:'flip',p:'A reset restores default panel settings, so this is expected and easy to fix.',g:['c','Open the display fix']}]},
+c:{n:'Flipped picture after reset',s:[
+{t:'Switch to AV, HDMI or TV',s:'input',p:'Press Source or Input on the remote. Service codes often fail on the smart home screen.'},
+{t:'Open the service menu',s:'menu',p:'Press Menu, then quickly type 1147. Not opening? Try Menu then 11147, or Source then 2580.',w:'Take a photo of the original values before you change anything.'},
+{t:'Open Panel Setting',s:'menu',p:'Use Up and Down to highlight Panel Setting (General Setting on some boards) and press OK.',w:'Never open Aging Mode. It starts the red, green, blue, white loop again.'},
+{t:'Fix the upside-down screen',s:'flip',n:'home',p:'Highlight Mirror (also called LVDS Mirror or Flip). Press Left or Right until the picture is the right way up.'},
+{t:'Fix the colours',s:'colors',n:'home',p:'A) LVDS Map: cycle the options (VESA, JEIDA, or 0 to 15) until negative colours disappear. B) Still washed out or grainy: switch 8-bit and 10-bit (TI Mode). C) Vertical bands or ghosting: toggle LVDS Odd/Even.',w:'Leave LVDS Port Swap alone unless the image is split in halves. On single-channel panels it can black out the screen.'},
+{t:'Save and restart',s:'home',p:'Press Exit. Turn the TV off with the remote, unplug it for 10 seconds, plug it in and turn it on. This saves the panel settings.'}]}
+};
+let P='b',i=0,tm;
+function scene(k){$('scr').innerHTML=SC[k]||SC.home;const h=k==='hold';$('tvw').querySelectorAll('.pbtn,.ring').forEach(e=>e.remove());
+if(k==='button'||h){$('tvw').insertAdjacentHTML('beforeend','<div class="pbtn" style="bottom:-6px;right:20px"></div>'+(h?'<div class="ring" id="rg"></div>':''));}
+if(h){let p=0;clearInterval(tm);tm=setInterval(()=>{p=(p+1)%101;const r=$('rg');if(r)r.style.setProperty('--p',p+'%')},100)}}
+function led(m){const l=$('led');l.className=m==='blink'?'blink':m==='on'?'on':''}
+function render(){clearInterval(tm);const S=PATHS[P].s[i],T=PATHS[P].s.length;
+$('meta').textContent=PATHS[P].n+' \u00b7 step '+(i+1)+' of '+T;$('t').textContent=S.t;
+let h='<p>'+S.p+'</p>';(S.c||[]).forEach(c=>{h+='<div class="cmd"><code>'+c+'</code><button data-c="'+c.replace(/"/g,'&quot;')+'">Copy</button></div>'});
+if(S.w)h+='<div class="warn">'+S.w+'</div>';if(S.g)h+='<button class="go" data-g="'+S.g[0]+'">'+S.g[1]+'</button>';if(S.n)h+='<button class="rp" id="rp">Replay animation</button>';
+$('b').innerHTML=h;$('dots').innerHTML=PATHS[P].s.map((_,k)=>'<i class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('');
+$('pv').disabled=i===0;$('nx').textContent=i===T-1?'Done':'Next step';$('nx').disabled=i===T-1;
+scene(S.s);led(S.led?'blink':S.s==='aging'?'blink':'on');
+if(S.n){clearTimeout(window.q);window.q=setTimeout(()=>{scene(S.n);led('on')},2400)}
+document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===P))}
+function pick(p){P=p;i=0;history.replaceState(null,'','#'+p);render();window.scrollTo({top:0,behavior:'smooth'})}
+$('tabs').innerHTML=Object.keys(PATHS).map(k=>'<button role="tab" data-p="'+k+'">'+PATHS[k].n+'</button>').join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p)};
+$('pv').onclick=()=>{if(i>0){i--;render()}};$('nx').onclick=()=>{if(i<PATHS[P].s.length-1){i++;render()}};
+$('b').onclick=e=>{const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]');
+if(c){const v=c.dataset.c;const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1400)};try{navigator.clipboard.writeText(v).then(done,done)}catch(_){done()}}
+if(g)pick(g.dataset.g);if(e.target.id==='rp')render()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('nx').click();if(e.key==='ArrowLeft')$('pv').click()});
+const h=location.hash.slice(1);if(PATHS[h])P=h;render();
+</script>
+</body>
+</html>
