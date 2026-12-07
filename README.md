@@ -45,6 +45,8 @@ am start -n com.cvte.tv.launcher.space/.MainActivity
 
 **Disclaimer:** unofficial, as is, no warranty, not affiliated with Wisdom Share, CVTE, MediaTek or Samsung. A factory reset erases settings, apps and Wi-Fi. A TV that boots into aging mode is a factory fault, so check your warranty first.
 
-**Keywords:** Wisdom Share TV aging mode, Aging View, Escape Time, TV stuck in aging mode, TV colours cycling, TV red screen, smart cloud TV, Cloud TV OS, CVTE, TP.SK518D.PB818, MT5862, factory menu 1147, TV no power button, hold power button 10 seconds, ADB TV recovery, AgingService.
+## Common questions
 
-**Topics:** `tv-aging-mode` `aging-mode` `smart-tv` `android-tv` `adb` `adb-shell` `factory-menu` `cvte` `mediatek` `mt5862` `wisdom-share` `cloud-tv` `troubleshooting` `tv-repair` `factory-reset` `burn-in-mode` `tv-stuck` `no-power-button` `remote-control` `fix-guide`
+**My TV only shows changing red, green, blue and white screens. What is it?** It is usually aging (burn-in) mode, a factory test.
+
+**How do I exit aging mode without a power button?** Connect with ADB, stop `AgingService`, then factory reset. See [the ADB guide](guides/method-b-adb-recovery.md).
